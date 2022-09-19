@@ -2,6 +2,8 @@ You can add your own payment gateway
 
 all plugin put in **system/paymentgateway/**
 
+And put the interface in **system/paymentgateway/ui**
+
 The filename will be the start of php function
 
 ```php
@@ -31,7 +33,7 @@ function xendit_show_config()
     global $ui, $config;
     $ui->assign('_title', 'Xendit - Payment Gateway - ' . $config['CompanyName']);
     $ui->assign('channels', json_decode(file_get_contents('system/paymentgateway/channel_xendit.json'), true));
-    $ui->display('pg-xendit.tpl');
+    $ui->display('xendit.tpl');
 }
 
 // required, this will executed when admin save configuration
